@@ -28,7 +28,7 @@ export default function ApplyWizard() {
     setTimeout(() => {
       setVerifying(false);
       setVerified(true);
-      setFormData(prev => ({ ...prev, name: 'Zunaid Hasan' }));
+      setFormData(prev => ({ ...prev, name: 'Md Mujahidul Islam' }));
     }, 2000);
   };
 

@@ -114,9 +114,9 @@ src/
 
 | টোকেন | মান |
 |---|---|
-| Primary (Green) | `#006A4E` |
-| Secondary (Gold) | `#F4B400` |
-| Background | `#f8fafc` |
+| Primary (Royal Blue) | `#1E3A8A` |
+| Secondary (Sky Cyan) | `#0EA5E9` |
+| Background | `#f1f5f9` |
 | Radius | `sm: 6px` / `md: 8px` / `lg: 12px` / `xl: 16px` |
 | Font | Inter (EN) · Hind Siliguri (BN) |
 
@@ -141,13 +141,13 @@ Pull Request সবসময় স্বাগতযোগ্য। বড় �
 
 ## 📄 লাইসেন্স (License)
 
-[MIT](https://www.google.com/search?q=LICENSE) © 2026 e-FuelCard Contributors
+[MIT](LICENSE) © 2026 [Md Mujahidul Islam](https://github.com/mujahidul80)
 
 -----
 
-<div align="center"\>
-<b\>ডিজিটাল বাংলাদেশ গড়ার লক্ষ্যে — Smart Government, Smart Citizens. Ⓒ Zunaid Hasan</b\>
-</div\>
+<div align="center">
+<b>ডিজিটাল বাংলাদেশ গড়ার লক্ষ্যে — Smart Government, Smart Citizens. © 2026 <a href="https://github.com/mujahidul80">Md Mujahidul Islam</a></b>
+</div>
 
 ```
 ```

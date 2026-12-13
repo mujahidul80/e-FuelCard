@@ -2,12 +2,12 @@
 
 :root {
   /* Colors */
-  --primary: #006A4E;
-  --primary-hover: #005a42;
-  --primary-light: #e6f1ed;
-  --secondary: #F4B400;
-  --secondary-hover: #d99f00;
-  --background: #f8fafc;
+  --primary: #1E3A8A;
+  --primary-hover: #1E40AF;
+  --primary-light: #eff6ff;
+  --secondary: #0EA5E9;
+  --secondary-hover: #0284c7;
+  --background: #f1f5f9;
   --surface: #ffffff;
   --text-primary: #0f172a;
   --text-secondary: #475569;

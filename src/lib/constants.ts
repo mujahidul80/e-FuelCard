@@ -12,7 +12,7 @@ export const APPLICATION_STATUS = {
 };
 
 export const MOCK_USER = {
-  name: 'Zunaid Hasan',
+  name: 'Md Mujahidul Islam',
   nid: '1990261654321',
   vehicleNo: 'Dhaka Metro-GA-12-3456',
   phone: '01960569957',
