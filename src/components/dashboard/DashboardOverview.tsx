@@ -2,88 +2,155 @@
 
 import { useState } from 'react';
 import { MOCK_USER, APPLICATION_STATUS } from '@/lib/constants';
-import { CheckCircle2, Clock, ShieldCheck, CreditCard, ChevronRight, Activity, MapPin, Zap } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock,
+  ShieldCheck,
+  CreditCard,
+  FilePlus2,
+  Activity,
+  Fuel,
+  ArrowUpRight,
+} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function DashboardOverview() {
-  const [status, setStatus] = useState(MOCK_USER.status);
+  const [status] = useState(MOCK_USER.status);
   const router = useRouter();
 
+  const quotaPercent = Math.min(100, Math.round((MOCK_USER.balance / MOCK_USER.maxLimit) * 100));
+
   const steps = [
-    { id: APPLICATION_STATUS.SUBMITTED, label: 'জমা হয়েছে', icon: <Clock size={16} /> },
-    { id: APPLICATION_STATUS.VERIFYING, label: 'যাচাই করা হচ্ছে', icon: <ShieldCheck size={16} /> },
-    { id: APPLICATION_STATUS.APPROVED, label: 'অনুমোদিত', icon: <CheckCircle2 size={16} /> },
-    { id: APPLICATION_STATUS.ISSUED, label: 'ইস্যু করা হয়েছে', icon: <CreditCard size={16} /> },
+    { id: APPLICATION_STATUS.SUBMITTED, label: 'জমা', icon: <Clock size={14} /> },
+    { id: APPLICATION_STATUS.VERIFYING, label: 'যাচাই', icon: <ShieldCheck size={14} /> },
+    { id: APPLICATION_STATUS.APPROVED, label: 'অনুমোদন', icon: <CheckCircle2 size={14} /> },
+    { id: APPLICATION_STATUS.ISSUED, label: 'ইস্যু', icon: <CreditCard size={14} /> },
+  ];
+
+  const transactions = [
+    { id: 1, station: 'Trust Filling Station', date: 'Mar 27, 2026 • 10:30 AM', fuel: 'Octane', amount: '- 10.0 L' },
+    { id: 2, station: 'Meghna Petroleum Hub', date: 'Mar 24, 2026 • 04:15 PM', fuel: 'Octane', amount: '- 5.0 L' },
   ];
 
   return (
-    <div className="animate-in">
-      {/* Welcome Card */}
-      <div className="card glass" style={{ marginBottom: '1.5rem', background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))', color: 'white' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-          <div style={{
-            width: '48px',
-            height: '48px',
-            borderRadius: '12px',
-            background: 'rgba(255, 255, 255, 0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.25rem'
-          }}>
-            👋
-          </div>
+    <div className="animate-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+      {/* Hero Quota Card */}
+      <div
+        className="card"
+        style={{
+          background: 'linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.14) 55%, rgba(15, 23, 42, 0.95))',
+          borderColor: 'rgba(16, 185, 129, 0.38)',
+          boxShadow: 'var(--shadow-glow)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.1rem' }}>
           <div>
-            <h2 style={{ fontSize: '1.125rem', fontWeight: '700' }}>শুভ দিন, {MOCK_USER.name}</h2>
-            <p style={{ fontSize: '0.8rem', opacity: 0.8 }}>FuelCard বরাদ্দ ড্যাশবোর্ড</p>
+            <p style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              Active Fuel Quota
+            </p>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '0.2rem' }}>
+              স্বাগতম, {MOCK_USER.name}
+            </h2>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{MOCK_USER.vehicleNo}</p>
           </div>
+          <button
+            onClick={() => router.push('/card')}
+            className="pill"
+            style={{ cursor: 'pointer', padding: '0.38rem 0.75rem' }}
+          >
+            <span>ই-কার্ড</span>
+            <ArrowUpRight size={13} />
+          </button>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.6rem' }}>
           <div>
-            <p style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.8, marginBottom: '0.25rem' }}>Current Balance</p>
-            <p style={{ fontSize: '1.5rem', fontWeight: '800' }}>{MOCK_USER.balance} Ltrs</p>
+            <span style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+              {MOCK_USER.balance}
+            </span>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginLeft: '0.35rem', fontWeight: 600 }}>
+              / {MOCK_USER.maxLimit} Liters
+            </span>
           </div>
-          <div style={{ textAlign: 'right' }}>
-            <p style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.8, marginBottom: '0.25rem' }}>Monthly Limit</p>
-            <p style={{ fontSize: '1.5rem', fontWeight: '800' }}>{MOCK_USER.maxLimit} Ltrs</p>
-          </div>
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)' }}>{quotaPercent}% বাকি</span>
+        </div>
+
+        <div
+          style={{
+            height: '8px',
+            borderRadius: 'var(--radius-full)',
+            background: 'rgba(15, 23, 42, 0.75)',
+            overflow: 'hidden',
+            border: '1px solid var(--border)',
+          }}
+        >
+          <div
+            style={{
+              width: `${quotaPercent}%`,
+              height: '100%',
+              borderRadius: 'var(--radius-full)',
+              background: 'linear-gradient(90deg, var(--primary), var(--secondary))',
+              transition: 'width 0.5s ease',
+            }}
+          />
         </div>
       </div>
 
-      {/* Tracking Progress */}
-      <div className="card" style={{ marginBottom: '1.5rem' }}>
-        <h3 style={{ fontSize: '1rem', fontWeight: '700', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Activity size={18} color="var(--primary)" /> আবেদনের বর্তমান অবস্থা
+      {/* Application Tracking */}
+      <div className="card">
+        <h3 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Activity size={17} color="var(--primary)" /> আবেদনের বর্তমান অবস্থা
         </h3>
         <div style={{ display: 'flex', justifyContent: 'space-between', position: 'relative' }}>
-          <div style={{
-            position: 'absolute',
-            top: '12px',
-            left: '0',
-            right: '0',
-            height: '2px',
-            background: '#e2e8f0',
-            zIndex: 0
-          }} />
+          <div
+            style={{
+              position: 'absolute',
+              top: '13px',
+              left: '10%',
+              right: '10%',
+              height: '2px',
+              background: 'var(--border)',
+              zIndex: 0,
+            }}
+          />
           {steps.map((step, idx) => {
-            const isActive = steps.findIndex(s => s.id === status) >= idx;
+            const isActive = steps.findIndex((s) => s.id === status) >= idx;
             return (
-              <div key={step.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 1, gap: '0.5rem', flex: 1 }}>
-                <div style={{
-                  width: '24px',
-                  height: '24px',
-                  borderRadius: '50%',
-                  background: isActive ? 'var(--primary)' : 'white',
-                  border: `2px solid ${isActive ? 'var(--primary)' : 'var(--border)'}`,
+              <div
+                key={step.id}
+                style={{
                   display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  color: isActive ? 'white' : 'var(--text-muted)',
-                  fontSize: '0.75rem'
-                }}>
-                  {isActive ? <CheckCircle2 size={14} /> : idx + 1}
+                  position: 'relative',
+                  zIndex: 1,
+                  gap: '0.45rem',
+                  flex: 1,
+                }}
+              >
+                <div
+                  style={{
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '50%',
+                    background: isActive ? 'linear-gradient(135deg, var(--primary), var(--secondary))' : 'var(--surface-solid)',
+                    border: `2px solid ${isActive ? 'var(--primary)' : 'var(--border)'}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: isActive ? '#031510' : 'var(--text-muted)',
+                    boxShadow: isActive ? '0 0 12px rgba(16, 185, 129, 0.4)' : 'none',
+                  }}
+                >
+                  {isActive ? <CheckCircle2 size={15} /> : step.icon}
                 </div>
-                <span style={{ fontSize: '0.65rem', fontWeight: '600', color: isActive ? 'var(--primary)' : 'var(--text-muted)', textAlign: 'center' }}>
+                <span
+                  style={{
+                    fontSize: '0.7rem',
+                    fontWeight: 600,
+                    color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
+                  }}
+                >
                   {step.label}
                 </span>
               </div>
@@ -92,41 +159,92 @@ export default function DashboardOverview() {
         </div>
       </div>
 
-      {/* Quick Actions */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
-        <div className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', cursor: 'pointer' }} onClick={() => router.push('/card')}>
-          <div style={{ background: 'var(--primary-light)', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifySelf: 'center', padding: '6px' }}>
-            <CreditCard size={20} color="var(--primary)" />
+      {/* Bento Quick Actions */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+        <div
+          className="card card-interactive"
+          style={{ padding: '1rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}
+          onClick={() => router.push('/card')}
+        >
+          <div
+            style={{
+              background: 'var(--primary-light)',
+              width: '36px',
+              height: '36px',
+              borderRadius: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <CreditCard size={19} color="var(--primary)" />
           </div>
-          <h4 style={{ fontSize: '0.875rem', fontWeight: '700' }}>আমার ফুয়েল কার্ড</h4>
-          <p style={{ fontSize: '0.65rem', color: 'var(--text-secondary)' }}>QR কোড দেখতে এখানে ক্লিক করুন</p>
+          <div>
+            <h4 style={{ fontSize: '0.88rem', fontWeight: 700 }}>ডিজিটাল ই-কার্ড</h4>
+            <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>QR কোড স্ক্যান ও শেয়ার</p>
+          </div>
         </div>
-        <div className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', cursor: 'pointer' }}>
-          <div style={{ background: '#fef3c7', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifySelf: 'center', padding: '6px' }}>
-            <MapPin size={20} color="#d97706" />
+
+        <div
+          className="card card-interactive"
+          style={{ padding: '1rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}
+          onClick={() => router.push('/apply')}
+        >
+          <div
+            style={{
+              background: 'rgba(6, 182, 212, 0.14)',
+              width: '36px',
+              height: '36px',
+              borderRadius: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <FilePlus2 size={19} color="var(--secondary)" />
           </div>
-          <h4 style={{ fontSize: '0.875rem', fontWeight: '700' }}>ফুয়েল স্টেশন</h4>
-          <p style={{ fontSize: '0.65rem', color: 'var(--text-secondary)' }}>নিকটবর্তী স্টেশন খুঁজে বের করুন</p>
+          <div>
+            <h4 style={{ fontSize: '0.88rem', fontWeight: 700 }}>নতুন আবেদন</h4>
+            <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>নতুন গাড়ি / কোটা আপডেট</p>
+          </div>
         </div>
       </div>
 
-      {/* Analytics Mockup */}
+      {/* Recent Transactions */}
       <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: '700' }}>সাম্প্রতিক লেনদেন</h3>
-          <button className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}>সব দেখুন <ChevronRight size={14} /></button>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
+          <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>সাম্প্রতিক লেনদেন</h3>
+          <span style={{ fontSize: '0.72rem', color: 'var(--primary)', fontWeight: 600 }}>শেষ ২টি</span>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {[1, 2].map((i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '1rem', paddingBottom: '0.75rem', borderBottom: i === 1 ? '1px solid var(--border)' : 'none' }}>
-              <div style={{ background: 'var(--background)', padding: '8px', borderRadius: '8px' }}>
-                <Zap size={20} color="var(--primary)" />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          {transactions.map((tx, idx) => (
+            <div
+              key={tx.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.85rem',
+                paddingBottom: idx === 0 ? '0.75rem' : '0',
+                borderBottom: idx === 0 ? '1px solid var(--border)' : 'none',
+              }}
+            >
+              <div
+                style={{
+                  background: 'var(--surface-elevated)',
+                  padding: '9px',
+                  borderRadius: '10px',
+                  border: '1px solid var(--border)',
+                }}
+              >
+                <Fuel size={18} color="var(--primary)" />
               </div>
               <div style={{ flex: 1 }}>
-                <p style={{ fontSize: '0.875rem', fontWeight: '600' }}>Trust Filling Station</p>
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>March {25 + i}, 2026 • 10:30 AM</p>
+                <p style={{ fontSize: '0.85rem', fontWeight: 600 }}>{tx.station}</p>
+                <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                  {tx.date} • {tx.fuel}
+                </p>
               </div>
-              <p style={{ fontSize: '0.875rem', fontWeight: '700', color: 'var(--error)' }}>- 10.0L</p>
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--error)' }}>{tx.amount}</span>
             </div>
           ))}
         </div>

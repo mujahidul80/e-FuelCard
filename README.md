@@ -114,9 +114,9 @@ src/
 
 | টোকেন | মান |
 |---|---|
-| Primary (Royal Blue) | `#1E3A8A` |
-| Secondary (Sky Cyan) | `#0EA5E9` |
-| Background | `#f1f5f9` |
+| Primary (Emerald) | `#10B981` |
+| Secondary (Cyan) | `#06B6D4` |
+| Background (Obsidian) | `#070B14` |
 | Radius | `sm: 6px` / `md: 8px` / `lg: 12px` / `xl: 16px` |
 | Font | Inter (EN) · Hind Siliguri (BN) |
 

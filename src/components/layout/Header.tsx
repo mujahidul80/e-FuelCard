@@ -1,53 +1,74 @@
 'use client';
 
-import { Menu, Bell } from 'lucide-react';
+import { Fuel, ShieldCheck } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
+  const router = useRouter();
+
   return (
-    <header style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '1rem 0',
-      marginBottom: '1rem'
-    }}>
-      <div style={{
+    <header
+      style={{
         display: 'flex',
         alignItems: 'center',
-        gap: '0.75rem'
-      }}>
-        <div style={{
-          width: '40px',
-          height: '40px',
-          borderRadius: '50%',
-          background: 'var(--primary)',
+        justifyContent: 'space-between',
+        padding: '0.5rem 0 1rem',
+        marginBottom: '0.5rem',
+      }}
+    >
+      <div
+        onClick={() => router.push('/')}
+        style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          color: 'white',
-          fontWeight: 'bold',
-          fontSize: '0.75rem',
-          boxShadow: 'var(--shadow-md)'
-        }}>
-          EP
+          gap: '0.75rem',
+          cursor: 'pointer',
+        }}
+      >
+        <div
+          style={{
+            width: '42px',
+            height: '42px',
+            borderRadius: '14px',
+            background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#031510',
+            boxShadow: 'var(--shadow-glow)',
+          }}
+        >
+          <Fuel size={22} strokeWidth={2.4} />
         </div>
         <div>
-          <h1 style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '-0.025em', color: 'var(--primary)' }}>
-            e-FuelCard
+          <h1
+            style={{
+              fontSize: '1.2rem',
+              fontWeight: '800',
+              letterSpacing: '-0.02em',
+              color: 'var(--text-primary)',
+              lineHeight: 1.15,
+            }}
+          >
+            e-Fuel<span style={{ color: 'var(--primary)' }}>Card</span>
           </h1>
-          <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: '500', textTransform: 'uppercase' }}>
-            Government of Bangladesh
+          <p
+            style={{
+              fontSize: '0.68rem',
+              color: 'var(--text-muted)',
+              fontWeight: '600',
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+            }}
+          >
+            Smart GovTech • BD
           </p>
         </div>
       </div>
-      
-      <div style={{ display: 'flex', gap: '0.5rem' }}>
-        <button className="btn btn-secondary" style={{ padding: '0.5rem', width: '40px', height: '40px', borderRadius: '50%' }}>
-          <Bell size={20} />
-        </button>
-        <button className="btn btn-secondary" style={{ padding: '0.5rem', width: '40px', height: '40px', borderRadius: '50%' }}>
-          <Menu size={20} />
-        </button>
+
+      <div className="pill">
+        <ShieldCheck size={14} />
+        <span>Verified Portal</span>
       </div>
     </header>
   );
