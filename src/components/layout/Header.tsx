@@ -30,7 +30,7 @@ export default function Header() {
             width: '42px',
             height: '42px',
             borderRadius: '14px',
-            background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
+            background: 'var(--primary)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

@@ -24,9 +24,7 @@ export default function Home() {
             lineHeight: 1.2,
             letterSpacing: '-0.02em',
             marginBottom: '0.65rem',
-            background: 'linear-gradient(135deg, #f8fafc 30%, #10b981 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
+            color: 'var(--text-primary)',
           }}
         >
           লাইন নেই, কাগজ নেই, ভোগান্তি নেই

@@ -37,7 +37,7 @@ export default function LoginView() {
           left: 0,
           right: 0,
           height: '3px',
-          background: 'linear-gradient(90deg, var(--primary), var(--secondary))',
+          background: 'var(--primary)',
         }}
       />
 

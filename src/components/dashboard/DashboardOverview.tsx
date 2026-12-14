@@ -38,8 +38,8 @@ export default function DashboardOverview() {
       <div
         className="card"
         style={{
-          background: 'linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.14) 55%, rgba(15, 23, 42, 0.95))',
-          borderColor: 'rgba(16, 185, 129, 0.38)',
+          background: '#064e3b',
+          borderColor: 'rgba(16, 185, 129, 0.45)',
           boxShadow: 'var(--shadow-glow)',
         }}
       >
@@ -89,7 +89,7 @@ export default function DashboardOverview() {
               width: `${quotaPercent}%`,
               height: '100%',
               borderRadius: 'var(--radius-full)',
-              background: 'linear-gradient(90deg, var(--primary), var(--secondary))',
+              background: 'var(--primary)',
               transition: 'width 0.5s ease',
             }}
           />
@@ -133,7 +133,7 @@ export default function DashboardOverview() {
                     width: '28px',
                     height: '28px',
                     borderRadius: '50%',
-                    background: isActive ? 'linear-gradient(135deg, var(--primary), var(--secondary))' : 'var(--surface-solid)',
+                    background: isActive ? 'var(--primary)' : 'var(--surface-solid)',
                     border: `2px solid ${isActive ? 'var(--primary)' : 'var(--border)'}`,
                     display: 'flex',
                     alignItems: 'center',

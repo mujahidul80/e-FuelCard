@@ -71,7 +71,7 @@ export default function ApplyWizard() {
                   width: '36px',
                   height: '36px',
                   borderRadius: '50%',
-                  background: active ? 'linear-gradient(135deg, var(--primary), var(--secondary))' : 'var(--surface-solid)',
+                  background: active ? 'var(--primary)' : 'var(--surface-solid)',
                   border: `2px solid ${active ? 'var(--primary)' : 'var(--border)'}`,
                   display: 'flex',
                   alignItems: 'center',
@@ -246,7 +246,7 @@ export default function ApplyWizard() {
             <div className="animate-in" style={{ textAlign: 'center', padding: '1rem 0' }}>
               <div
                 style={{
-                  background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
+                  background: 'var(--primary)',
                   width: '72px',
                   height: '72px',
                   borderRadius: '50%',

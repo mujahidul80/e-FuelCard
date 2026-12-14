@@ -50,30 +50,17 @@ export default function DigitalCard() {
         </span>
       </div>
 
-      {/* Holographic Carbon e-Card */}
+      {/* Solid Carbon-Emerald e-Card */}
       <div
         className="card"
         style={{
-          background:
-            'linear-gradient(150deg, #064e3b 0%, #0f172a 48%, #0c4a6e 100%)',
+          background: '#064e3b',
           borderColor: 'rgba(16, 185, 129, 0.45)',
           boxShadow: 'var(--shadow-glow)',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            top: '-60px',
-            right: '-60px',
-            width: '180px',
-            height: '180px',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%)',
-            pointerEvents: 'none',
-          }}
-        />
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
           <div>
